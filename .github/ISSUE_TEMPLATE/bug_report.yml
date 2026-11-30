@@ -1,0 +1,62 @@
+name: Bug report
+description: Сообщить об ошибке DM-Assist
+title: "[Bug]: "
+labels: ["bug"]
+
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Компонент
+      options:
+        - Map Viewer
+        - Initiative Tracker
+        - Music Player
+        - Character Sheets
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Операционная система
+      options:
+        - Windows
+        - Linux
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Открыть карту
+        2. Включить FogTool
+        3. Изменить масштаб
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактическое поведение
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи приложения
+      render: text
+    validations:
+      required: false
