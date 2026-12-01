@@ -1,4 +1,5 @@
 #include "effectgraphicsitem.h"
+#include "src/modules/map/scene/mapscene.h"
 #include <QPen>
 #include <QJsonObject>
 #include <QJsonArray>
@@ -81,6 +82,7 @@ QJsonObject EffectEllipseItem::toJson() const {
 void EffectEllipseItem::fromJson(const QJsonObject &obj) {
     m_color = QColor(obj["color"].toString());
     m_textureName = obj["texture"].toString();
+    setZValue(obj["z"].toDouble(mapLayers::Shapes));
     auto arr = obj["rect"].toArray();
     setRect(arr[0].toDouble(), arr[1].toDouble(), arr[2].toDouble(), arr[3].toDouble());
     updateBrush();
