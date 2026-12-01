@@ -64,6 +64,10 @@ SettingsDialog::SettingsDialog(QString organisationName, QString applicationName
     populateStyles();
     populateTokenModes();
 
+    connect(ui->sharedMapWindowModeComboBox, &QComboBox::currentIndexChanged, this, [this](int index) {
+        ui->sharedViewModeCheckBox->setEnabled(index == 0);
+    });
+
     loadSettings();
 
     connect(ui->activeColorButton, &QPushButton::clicked, [=](){
@@ -180,6 +184,9 @@ void SettingsDialog::loadSettings() {
     ui->lastMapCheckBox->setChecked(settings.value(paths.general.openLastMap, false).toBool());
     ui->gridSizeBox->setValue(settings.value(paths.map.defaultGridSize, 5).toInt());
     ui->sharedViewModeCheckBox->setChecked(settings.value(paths.map.sharedMapSwitchMode, false).toBool());
+    const int sharedWindowMode = settings.value(paths.map.sharedMapWindowMode, 0).toInt() == 1 ? 1 : 0;
+    ui->sharedMapWindowModeComboBox->setCurrentIndex(sharedWindowMode);
+    ui->sharedViewModeCheckBox->setEnabled(sharedWindowMode == 0);
 
     /// Hotkeys
     ui->rulerEdit->setKeySequence(QKeySequence(settings.value(paths.hotkeys.ruler, "R").toString()));
@@ -297,6 +304,7 @@ void SettingsDialog::saveSettings() {
     settings.setValue(paths.general.openLastMap, ui->lastMapCheckBox->isChecked());
     settings.setValue(paths.map.textureOpacity, ui->textureOpacitySlider->value());
     settings.setValue(paths.map.sharedMapSwitchMode, ui->sharedViewModeCheckBox->isChecked());
+    settings.setValue(paths.map.sharedMapWindowMode, ui->sharedMapWindowModeComboBox->currentIndex());
 
     /// Hotkeys
     settings.setValue(paths.hotkeys.ruler, ui->rulerEdit->keySequence().toString());

@@ -6,6 +6,7 @@
 #include "src/modules/bestiary/widget/dndbestiarypage.h"
 
 #include <QDesktopServices>
+#include <QCloseEvent>
 #include "QDomDocument"
 #include <QFile>
 #include <QColorDialog>
@@ -133,6 +134,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
  * @details При закрытии окна производится сохранение конфигурационного файла
  */
 MainWindow::~MainWindow() {
+    sharedMapWindowManager->closeAll();
     saveSettings();
     closeCampaign();
     foreach(MusicPlayerWidget* player, players) {
@@ -140,6 +142,11 @@ MainWindow::~MainWindow() {
     }
     clearTmp();
     delete ui;
+}
+
+void MainWindow::closeEvent(QCloseEvent* event) {
+    QMainWindow::closeEvent(event);
+    if (event->isAccepted()) sharedMapWindowManager->closeAll();
 }
 
 /**
@@ -236,6 +243,8 @@ void MainWindow::deleteMapTab(int index) {
         exportMap(currentCampaignDir + "/Maps/" + mapTabWidget->tabText(index) + ".dam", index);
     }
 
+    if (auto* view = qobject_cast<MapView*>(widget))
+        sharedMapWindowManager->closeForScene(view->getScene());
     mapTabWidget->removeTab(index);
     delete widget;
     updateVisibility();
@@ -482,7 +491,11 @@ void MainWindow::loadSettings() {
     triangleShapeTool->setOpacity(m_textureOpacity);
     lassoTool->setOpacity(m_textureOpacity);
 
-    autoSharedMapMapMode = settings.value(paths.map.sharedMapSwitchMode, false).toBool();
+    const auto sharedWindowMode = settings.value(paths.map.sharedMapWindowMode, 0).toInt() ==
+                                  static_cast<int>(SharedMapWindowMode::MultipleWindows)
+                                  ? SharedMapWindowMode::MultipleWindows : SharedMapWindowMode::SingleWindow;
+    sharedMapWindowManager->setMode(sharedWindowMode);
+    sharedMapWindowManager->setFollowActiveMap(settings.value(paths.map.sharedMapSwitchMode, false).toBool());
 
     m_fogColor = QColor(settings.value(paths.map.fogColor, "#000000").toString());
     for (int i = 0; i < mapTabWidget->count(); i++) {
@@ -496,6 +509,7 @@ void MainWindow::loadSettings() {
         currentView->getScene()->setLayerOpacity(mapLayers::Shapes, m_textureOpacity);
     }
     m_playerFogOpacity = settings.value(paths.map.playerFogOpacity, 100).toDouble() / 100;
+    sharedMapWindowManager->setPlayerFogOpacity(m_playerFogOpacity);
     m_defaultGridSize = settings.value(paths.map.defaultGridSize, 5).toInt();
 
     /// Hotkeys
@@ -690,31 +704,15 @@ void MainWindow::openMapFromFile(const QString &fileName) {
 /**
  * @brief Opens or activates a shared map window for the specified tab index.
  *
- * This method manages a `SharedMapWindow` instance to display the map from
- * a specific tab in a separate window. If a shared map window does not already
- * exist, it initializes a new `SharedMapWindow` instance with the map scene
- * from the specified tab, displays it, and manages its lifecycle. If a shared
- * map window already exists, it brings the existing window to the foreground.
+ * Delegates to the shared map manager, which reuses an existing window or opens
+ * a new one according to the configured mode.
  *
  * @param index Index of the current map tab to get the corresponding map scene.
  */
 void MainWindow::openSharedMapWindow(int index) {
     auto *currentView = qobject_cast<MapView *>(mapTabWidget->widget(index));
     if (!currentView) return;
-    if (!sharedMapWindow) {
-        sharedMapWindow = new SharedMapWindow(currentView->getScene());
-        sharedMapWindow->setFogOpacity(m_playerFogOpacity);
-        sharedMapWindow->show();
-        sharedMapWindow->resize(800, 600);
-
-        connect(sharedMapWindow, &QWidget::destroyed, this, [=]() {
-            sharedMapWindow = nullptr;
-        });
-    } else {
-        sharedMapWindow->changeMap(currentView->getScene());
-        sharedMapWindow->raise();
-        sharedMapWindow->activateWindow();
-    }
+    sharedMapWindowManager->open(currentView->getScene());
 }
 
 /**
@@ -982,6 +980,7 @@ void MainWindow::setupPlayers() {
  * of the placeholder and the map tabs is updated accordingly.
  */
 void MainWindow::setupMaps() {
+    sharedMapWindowManager = new SharedMapWindowManager(this);
     mapTabWidget = new TabWidget(this);
     ui->mainViewLayout->addWidget(mapTabWidget);
     ui->phLayout->setAlignment(Qt::AlignCenter);
@@ -992,14 +991,9 @@ void MainWindow::setupMaps() {
     connect(mapTabWidget, &TabWidget::share, this, &MainWindow::openSharedMapWindow);
     connect(mapTabWidget, &TabWidget::save, this, &MainWindow::slotExportMap);
     connect(mapTabWidget, &TabWidget::dropAccepted, this, &MainWindow::openMapFromFile);
-    connect(mapTabWidget, &QTabWidget::currentChanged, [=](int index) {
-        if (!autoSharedMapMapMode) return;
-        if (!sharedMapWindow) return;
-        auto *currentView = qobject_cast<MapView *>(mapTabWidget->widget(index));
-        if (!currentView) return;
-        sharedMapWindow->changeMap(currentView->getScene());
-        sharedMapWindow->raise();
-        sharedMapWindow->activateWindow();
+    connect(mapTabWidget, &QTabWidget::currentChanged, this, [this](int index) {
+        auto* currentView = qobject_cast<MapView*>(mapTabWidget->widget(index));
+        sharedMapWindowManager->setActiveScene(currentView ? currentView->getScene() : nullptr);
     });
     updateVisibility();
 }

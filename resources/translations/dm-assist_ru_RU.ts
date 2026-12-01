@@ -2108,6 +2108,22 @@
 <context>
     <name>SettingsDialog</name>
     <message>
+        <source>Shared map windows</source>
+        <translation>Окна расшаренных карт</translation>
+    </message>
+    <message>
+        <source>Single window</source>
+        <translation>Одно окно</translation>
+    </message>
+    <message>
+        <source>New window each time</source>
+        <translation>Новое окно при каждом открытии</translation>
+    </message>
+    <message>
+        <source>Changing this mode closes all open shared map windows.</source>
+        <translation>Изменение режима закроет все открытые окна расшаренных карт.</translation>
+    </message>
+    <message>
         <location filename="../settingsdialog.ui" line="29"/>
         <location filename="../settingsdialog.ui" line="57"/>
         <source>Settings</source>

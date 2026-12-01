@@ -90,6 +90,7 @@ struct Settings{
         QString fogColor = "map/fogColor";                          ///< string
         QString defaultGridSize = "map/defaultGridSize";            ///< int
         QString textureOpacity = "map/textureOpacity";              ///< int %
+        QString sharedMapWindowMode = "map/sharedMapWindowMode";    ///< int 0 - одно окно, 1 - новое окно при каждом открытии
         QString sharedMapSwitchMode = "map/sharedMapSwitchMode";    ///< bool True - обновлять карты при переключении вкладок
     };
     Map map;
