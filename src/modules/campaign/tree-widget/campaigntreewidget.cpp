@@ -273,7 +273,7 @@ void CampaignTreeWidget::showContextMenu(const QPoint &pos) {
 
     QAction *openAction = menu.addAction(tr("Show in file system"));
     connect(openAction, &QAction::triggered, [=](){
-        QDesktopServices::openUrl(QUrl(QString("file:/%1").arg(m_rootPath)));
+        QDesktopServices::openUrl(QUrl(QString("file:%1").arg(m_rootPath)));
     });
 
     menu.exec(this->mapToGlobal(pos));
