@@ -2108,6 +2108,22 @@
 <context>
     <name>SettingsDialog</name>
     <message>
+        <source>Shared map windows</source>
+        <translation>Shared map windows</translation>
+    </message>
+    <message>
+        <source>Single window</source>
+        <translation>Single window</translation>
+    </message>
+    <message>
+        <source>New window each time</source>
+        <translation>New window each time</translation>
+    </message>
+    <message>
+        <source>Changing this mode closes all open shared map windows.</source>
+        <translation>Changing this mode closes all open shared map windows.</translation>
+    </message>
+    <message>
         <location filename="../settingsdialog.ui" line="29"/>
         <location filename="../settingsdialog.ui" line="57"/>
         <source>Settings</source>

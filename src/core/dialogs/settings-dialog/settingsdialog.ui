@@ -632,6 +632,30 @@
            </item>
           </layout>
          </item>
+         <item row="9" column="0">
+          <widget class="QLabel" name="sharedMapWindowModeLabel">
+           <property name="text">
+            <string>Shared map windows</string>
+           </property>
+          </widget>
+         </item>
+         <item row="9" column="1">
+          <widget class="QComboBox" name="sharedMapWindowModeComboBox">
+           <property name="toolTip">
+            <string>Changing this mode closes all open shared map windows.</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>Single window</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>New window each time</string>
+            </property>
+           </item>
+          </widget>
+         </item>
          <item row="8" column="0">
           <widget class="QCheckBox" name="sharedViewModeCheckBox">
            <property name="text">

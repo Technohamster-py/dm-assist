@@ -2,6 +2,7 @@
 #define DM_ASSIST_SHAREDMAPWINDOW_H
 
 #include <QGraphicsView>
+#include <QPointer>
 #include "src/modules/map/scene/mapscene.h"
 
 class SharedMapView : public QGraphicsView {
@@ -13,7 +14,8 @@ public:
         m_scene=scene;
         setScene(scene);
     };
-    void setOpacity(qreal opacity) {m_opacity = opacity;}
+    MapScene* mapScene() const { return m_scene.data(); }
+    void setOpacity(qreal opacity) { m_opacity = opacity; viewport()->update(); }
     qreal opacity() const {return m_opacity;}
 protected:
     void drawForeground(QPainter* painter, const QRectF& rect) override {
@@ -28,7 +30,7 @@ protected:
         }
     }
 private:
-    MapScene *m_scene;
+    QPointer<MapScene> m_scene;
     qreal m_opacity = 1.0;
 };
 
@@ -40,7 +42,6 @@ private:
  * It manages a graphical view to render the map and updates the displayed fog of war image when changes occur.
  * The class scales the view to fit the available window size while maintaining the aspect ratio of the map.
  *
- * This class utilizes QGraphicsView and QGraphicsPixmapItem for rendering purposes.
  */
 class SharedMapWindow : public QWidget{
 Q_OBJECT
@@ -48,13 +49,18 @@ public:
     explicit SharedMapWindow(MapScene *originalScene, QWidget *parent = nullptr);
     void setFogOpacity(qreal opacity) {view->setOpacity(opacity);}
     void changeMap(MapScene* newScene);
-public slots:
-    void updateFogImage(const QImage &fog);
+    MapScene* mapScene() const { return view->mapScene(); }
+signals:
+    void closing();
 private:
     SharedMapView *view;
-    QGraphicsPixmapItem *fogItem;
+    QMetaObject::Connection m_sceneDestroyedConnection;
+    QMetaObject::Connection m_fogUpdatedConnection;
+    void fitMap();
 protected:
     void resizeEvent(QResizeEvent* event) override;
+    void showEvent(QShowEvent* event) override;
+    void closeEvent(QCloseEvent* event) override;
 };
 
 

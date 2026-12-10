@@ -392,6 +392,9 @@ QJsonObject MapScene::toJson() {
     QJsonArray itemsArray;
     for (auto item : items()) {
         emit progressChanged(currentProgress+=step, "Collecting graphic objects");
+        // Measurements belong to the current session, not the saved map.
+        if (item->zValue() == mapLayers::Ruler)
+            continue;
         QJsonObject itemObj;
 
         if (auto* light = dynamic_cast<LightSourceItem*>(item)) {
@@ -535,6 +538,9 @@ void MapScene::fromJson(const QJsonObject& obj) {
             addItem(item);
         }
         else if (type == "line") {
+            // Older map files saved ruler measurements as ordinary lines.
+            if (itemObj["z"].toDouble(mapLayers::Shapes) == mapLayers::Ruler)
+                continue;
             QLineF line(
                     QPointF(itemObj["start"].toArray()[0].toDouble(), itemObj["start"].toArray()[1].toDouble()),
                     QPointF(itemObj["end"].toArray()[0].toDouble(), itemObj["end"].toArray()[1].toDouble()));

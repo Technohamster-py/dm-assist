@@ -17,6 +17,7 @@ set(MAP_SOURCES
         ${PROJECT_SOURCE_DIR}/src/modules/map/tools/spell-shape/spellshapetool.h
         ${PROJECT_SOURCE_DIR}/src/modules/map/utils/undostack.h
         ${PROJECT_SOURCE_DIR}/src/modules/map/widgets/map-tab-widget/maptabwidget.h
+        ${PROJECT_SOURCE_DIR}/src/modules/map/widgets/shared-map-window/sharedmapwindowmanager.h
         ${PROJECT_SOURCE_DIR}/src/modules/map/widgets/shared-map-window/sharedmapwindow.h
 
         ${PROJECT_SOURCE_DIR}/src/modules/map/graphics/effects/effectgraphicsitem.cpp
@@ -34,5 +35,6 @@ set(MAP_SOURCES
         ${PROJECT_SOURCE_DIR}/src/modules/map/tools/ruler/rulertool.cpp
         ${PROJECT_SOURCE_DIR}/src/modules/map/tools/spell-shape/spellshapetool.cpp
         ${PROJECT_SOURCE_DIR}/src/modules/map/widgets/map-tab-widget/maptabwidget.cpp
+        ${PROJECT_SOURCE_DIR}/src/modules/map/widgets/shared-map-window/sharedmapwindowmanager.cpp
         ${PROJECT_SOURCE_DIR}/src/modules/map/widgets/shared-map-window/sharedmapwindow.cpp
 )

@@ -14,7 +14,7 @@
 #include "src/modules/map/tools/calibration/calibrationtool.h"
 #include "src/modules/map/tools/light/lighttool.h"
 #include "src/modules/map/tools/ruler/rulertool.h"
-#include "src/modules/map/widgets/shared-map-window/sharedmapwindow.h"
+#include "src/modules/map/widgets/shared-map-window/sharedmapwindowmanager.h"
 #include "src/modules/map/tools/spell-shape/spellshapetool.h"
 #include "src/modules/map/tools/height-map/heightmaptool.h"
 #include "src/modules/encounter/widget//initiativetrackerwidget.h"
@@ -82,6 +82,7 @@ public slots:
     void slotUpdateProgressBar(int percent, const QString& message = "");
 
 protected:
+    void closeEvent(QCloseEvent* event) override;
     void dragEnterEvent(QDragEnterEvent *event) override;
     void dropEvent(QDropEvent *event) override;
 
@@ -109,8 +110,7 @@ private:
     bool m_autoRollBeast = false;
 
     TabWidget *mapTabWidget;
-    SharedMapWindow* sharedMapWindow = nullptr;
-    bool autoSharedMapMapMode = false;
+    SharedMapWindowManager* sharedMapWindowManager;
     BrushTool* brushTool;
     CalibrationTool* calibrationTool;
     FogTool* fogTool;
