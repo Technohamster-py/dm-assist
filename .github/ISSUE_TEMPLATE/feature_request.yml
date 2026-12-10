@@ -1,0 +1,27 @@
+name: Feature request
+description: Предложить новую возможность или улучшение DM-Assist
+title: "[Feature]: "
+labels: ["enhancement"]
+
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Какую задачу вы хотите упростить?
+      placeholder: Например, я готовлю несколько сцен и переключаю карты по ходу игры.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_change
+    attributes:
+      label: Предлагаемое изменение
+      description: Опишите, как должна работать новая возможность и где она нужна в приложении.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Текущий способ или альтернативы
+      description: Расскажите, как решаете задачу сейчас, если такой способ есть.

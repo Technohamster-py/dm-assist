@@ -1,0 +1,26 @@
+name: Usage question
+description: Задать вопрос об установке, настройке или использовании DM-Assist
+title: "[Question]: "
+
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Вопрос
+      description: Опишите, что хотите сделать и на каком шаге нужна помощь.
+      placeholder: Например, как вывести карту для игроков на второй монитор?
+    validations:
+      required: true
+
+  - type: textarea
+    id: attempted_steps
+    attributes:
+      label: Что уже попробовали?
+      description: Укажите действия, настройки или разделы документации, которые уже проверили.
+
+  - type: input
+    id: environment
+    attributes:
+      label: Версия DM-Assist и операционная система
+      description: Заполните, если вопрос связан с установкой или настройкой приложения.
+      placeholder: Например, DM-Assist 1.4.1, Windows 11

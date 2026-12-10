@@ -1,0 +1,27 @@
+name: Documentation
+description: Сообщить о неточности или предложить дополнение к документации
+title: "[Docs]: "
+
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Страница или раздел
+      description: Укажите ссылку, путь к файлу или название раздела, который нужно обновить или добавить.
+      placeholder: Например, README.md → Быстрый старт → Карта и инструменты
+    validations:
+      required: true
+
+  - type: textarea
+    id: issue
+    attributes:
+      label: Что нужно уточнить или дополнить?
+      description: Укажите, что мешает выполнить описанные шаги или какой информации не хватает.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Вариант исправления
+      description: Если есть, предложите формулировку, пример или последовательность действий.
