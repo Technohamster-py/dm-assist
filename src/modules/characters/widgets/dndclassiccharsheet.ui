@@ -1,0 +1,1213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DndClassicCharsheet</class>
+ <widget class="QWidget" name="DndClassicCharsheet">
+  <property name="paperStyleSheet" stdset="0">
+   <string notr="true">QFrame#identityPanel {
+    background: %2;
+    border: 3px double %4;
+    border-radius: 10px;
+}
+QFrame#identityPanel QLabel, QLabel#masteryLabel {
+    font-family: serif;
+    color: %5;
+    font-weight: bold;
+}
+QFrame#identityPanel QLineEdit#nameEdit, QFrame#identityPanel QLineEdit#classEdit {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid %4;
+    border-radius: 0;
+    font-family: serif;
+    padding: 1px 3px;
+}
+QFrame#identityPanel QLineEdit#nameEdit {
+    font-size: 18pt;
+    font-weight: bold;
+}
+QFrame#identityPanel QLineEdit#classEdit {
+    font-size: 13pt;
+}
+QFrame#identityPanel QLineEdit:focus {
+    border-bottom-color: %6;
+}
+QFrame[abilityCard="true"] {
+    background: %2;
+    border: 1px solid %4;
+    border-radius: 10px;
+}
+QLabel#strLabel, QLabel#dexLabel, QLabel#conLabel,
+QLabel#intLanel, QLabel#wisLabel, QLabel#chaLabel {
+    font-family: serif;
+    font-weight: bold;
+    padding-bottom: 3px;
+    border-bottom: 1px solid %4;
+}
+QLabel#strBonusLabel, QLabel#dexBonusLabel, QLabel#conBonusLabel,
+QLabel#intBonusLabel, QLabel#wisBonusLabel, QLabel#chaBonusLabel {
+    font-family: serif;
+    font-size: 19pt;
+    font-weight: bold;
+}
+QLabel#initiativeLabel, QLabel#proficiencyLabel {
+    font-family: serif;
+    font-size: 13pt;
+    font-weight: bold;
+}
+QGroupBox {
+    font-family: serif;
+    font-weight: bold;
+    background: %1;
+    border: 1px solid %4;
+    border-radius: 10px;
+    margin-top: 14px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    padding: 0 5px;
+    color: %5;
+    font-family: serif;
+    font-weight: bold;
+}
+QGroupBox#abilitiesBox, QGroupBox#attackBox, QGroupBox#resourceBox,
+QGroupBox#featuresBox, QFrame#notesFrame {
+    border: 3px double %4;
+    border-radius: 10px;
+}
+QTabWidget#classicTabs::pane {
+    border: 1px solid %4;
+    border-radius: 10px;
+    background: %1;
+}
+QTabBar::tab {
+    border: 1px solid %4;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    color: %5;
+    background: %3;
+    font-family: serif;
+    font-weight: bold;
+    padding: 5px 14px;
+    margin-right: 3px;
+}
+QTabBar::tab:selected {
+    background: %2;
+    border-bottom-color: %2;
+}
+QScrollArea, QWidget#playContents, QWidget#characterContents, QWidget#notesContents {
+    background: %1;
+}
+QLabel#token {
+    min-width: 78px;
+    min-height: 78px;
+}
+QHeaderView::section {
+    padding: 3px;
+}
+QTextEdit {
+    padding: 4px;
+}
+QTableView {
+    gridline-color: %4;
+}
+QLabel, QCheckBox {
+    color: %5;
+}
+QLineEdit#nameEdit, QLineEdit#classEdit, QTextEdit, QTableView {
+    color: %5;
+    selection-background-color: %6;
+    selection-color: %7;
+}
+QTextEdit, QTableView {
+    background: %2;
+    border-color: %4;
+}
+QTextEdit:focus, QTableView:focus, QPushButton:focus, QPushButton:hover {
+    border-color: %6;
+}
+QHeaderView::section, QPushButton {
+    background: %3;
+    color: %5;
+    border-color: %4;
+}
+QPushButton:pressed {
+    background: %6;
+    color: %7;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="classicLayout">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <property name="spacing">
+    <number>9</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="identityPanel">
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <layout class="QGridLayout" name="identityLayout" columnstretch="3,2,0,0,0">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <property name="leftMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>10</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QWidget" name="slot_nameEdit"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="nameEditCaption">
+        <property name="text">
+         <string>Character name</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QWidget" name="slot_classEdit"/>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="classEditCaption">
+        <property name="text">
+         <string>Class</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2" alignment="Qt::AlignHCenter">
+       <widget class="QWidget" name="slot_levelBox"/>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="levelBoxCaption">
+        <property name="text">
+         <string>Level</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3" alignment="Qt::AlignHCenter">
+       <widget class="QWidget" name="slot_acBox"/>
+      </item>
+      <item row="1" column="3">
+       <widget class="QLabel" name="acBoxCaption">
+        <property name="text">
+         <string>Armor class</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="4">
+       <layout class="QHBoxLayout" name="hitPointsLayout">
+        <item>
+         <widget class="QWidget" name="slot_hpSpinBox"/>
+        </item>
+        <item>
+         <widget class="QLabel" name="hitPointsDivider">
+          <property name="text">
+           <string notr="true">/</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QWidget" name="slot_maxHpBox"/>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="4">
+       <widget class="QLabel" name="hitPointsCaption">
+        <property name="text">
+         <string>Hit points / maximum</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="classicTabs">
+     <widget class="QWidget" name="playPage">
+      <attribute name="title">
+       <string>Play</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="playPageLayout">
+       <property name="topMargin">
+        <number>4</number>
+       </property>
+       <property name="bottomMargin">
+        <number>4</number>
+       </property>
+       <property name="leftMargin">
+        <number>4</number>
+       </property>
+       <property name="rightMargin">
+        <number>4</number>
+       </property>
+       <item>
+        <widget class="QScrollArea" name="playScroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="playContents">
+          <layout class="QGridLayout" name="playGrid" columnstretch="1,1">
+           <property name="spacing">
+            <number>9</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>8</number>
+           </property>
+           <property name="leftMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QGroupBox" name="abilitiesBox">
+             <property name="title">
+              <string>Abilities and skills</string>
+             </property>
+             <layout class="QVBoxLayout" name="abilitiesBoxLayout">
+              <property name="spacing">
+               <number>8</number>
+              </property>
+              <property name="topMargin">
+               <number>9</number>
+              </property>
+              <property name="bottomMargin">
+               <number>9</number>
+              </property>
+              <property name="leftMargin">
+               <number>9</number>
+              </property>
+              <property name="rightMargin">
+               <number>9</number>
+              </property>
+              <item>
+               <layout class="QHBoxLayout" name="masteryLayout" stretch="1,0">
+                <item>
+                 <widget class="QLabel" name="masteryLabel">
+                  <property name="text">
+                   <string>Proficiency bonus</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QWidget" name="slot_proficiencyLabel"/>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QGridLayout" name="abilityCards" columnstretch="1,1">
+                <property name="spacing">
+                 <number>7</number>
+                </property>
+                <item row="0" column="0">
+                 <widget class="QFrame" name="strCard">
+                  <property name="abilityCard" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="strCardLayout" columnstretch="1,1" rowstretch="0,0,0,0,0,1">
+                   <property name="bottomMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>3</number>
+                   </property>
+                   <item colspan="2" row="0" column="0">
+                    <widget class="QWidget" name="slot_strLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="0">
+                    <widget class="QWidget" name="slot_strBonusLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="1">
+                    <widget class="QWidget" name="slot_strValueEdit"/>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="strModifierCaption">
+                     <property name="text">
+                      <string>Modifier</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QLabel" name="strScoreCaption">
+                     <property name="text">
+                      <string>Score</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item colspan="2" row="3" column="0">
+                    <widget class="QWidget" name="slot_strSaveCheckBox"/>
+                   </item>
+                   <item colspan="2" row="4" column="0">
+                    <widget class="QWidget" name="slot_athlecicsCheckBox"/>
+                   </item>
+                   <item row="5" column="0" colspan="2">
+                    <spacer name="strCardStretch">
+                     <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>0</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QFrame" name="dexCard">
+                  <property name="abilityCard" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="dexCardLayout" columnstretch="1,1" rowstretch="0,0,0,0,0,0,0,1">
+                   <property name="bottomMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>3</number>
+                   </property>
+                   <item colspan="2" row="0" column="0">
+                    <widget class="QWidget" name="slot_dexLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="0">
+                    <widget class="QWidget" name="slot_dexBonusLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="1">
+                    <widget class="QWidget" name="slot_dexValueEdit"/>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="dexModifierCaption">
+                     <property name="text">
+                      <string>Modifier</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QLabel" name="dexScoreCaption">
+                     <property name="text">
+                      <string>Score</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item colspan="2" row="3" column="0">
+                    <widget class="QWidget" name="slot_dexSaveCheckBox"/>
+                   </item>
+                   <item colspan="2" row="4" column="0">
+                    <widget class="QWidget" name="slot_acrobatics"/>
+                   </item>
+                   <item colspan="2" row="5" column="0">
+                    <widget class="QWidget" name="slot_sleight"/>
+                   </item>
+                   <item colspan="2" row="6" column="0">
+                    <widget class="QWidget" name="slot_stealth"/>
+                   </item>
+                   <item row="7" column="0" colspan="2">
+                    <spacer name="dexCardStretch">
+                     <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>0</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QFrame" name="conCard">
+                  <property name="abilityCard" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="conCardLayout" columnstretch="1,1" rowstretch="0,0,0,0,1">
+                   <property name="bottomMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>3</number>
+                   </property>
+                   <item colspan="2" row="0" column="0">
+                    <widget class="QWidget" name="slot_conLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="0">
+                    <widget class="QWidget" name="slot_conBonusLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="1">
+                    <widget class="QWidget" name="slot_conValueEdit"/>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="conModifierCaption">
+                     <property name="text">
+                      <string>Modifier</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QLabel" name="conScoreCaption">
+                     <property name="text">
+                      <string>Score</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item colspan="2" row="3" column="0">
+                    <widget class="QWidget" name="slot_conSaveCheckBox"/>
+                   </item>
+                   <item row="4" column="0" colspan="2">
+                    <spacer name="conCardStretch">
+                     <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>0</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QFrame" name="intCard">
+                  <property name="abilityCard" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="intCardLayout" columnstretch="1,1" rowstretch="0,0,0,0,0,0,0,0,0,1">
+                   <property name="bottomMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>3</number>
+                   </property>
+                   <item colspan="2" row="0" column="0">
+                    <widget class="QWidget" name="slot_intLanel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="0">
+                    <widget class="QWidget" name="slot_intBonusLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="1">
+                    <widget class="QWidget" name="slot_intValueEdit"/>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="intModifierCaption">
+                     <property name="text">
+                      <string>Modifier</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QLabel" name="intScoreCaption">
+                     <property name="text">
+                      <string>Score</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item colspan="2" row="3" column="0">
+                    <widget class="QWidget" name="slot_intSaveCheckBox"/>
+                   </item>
+                   <item colspan="2" row="4" column="0">
+                    <widget class="QWidget" name="slot_investigation"/>
+                   </item>
+                   <item colspan="2" row="5" column="0">
+                    <widget class="QWidget" name="slot_history"/>
+                   </item>
+                   <item colspan="2" row="6" column="0">
+                    <widget class="QWidget" name="slot_arcana"/>
+                   </item>
+                   <item colspan="2" row="7" column="0">
+                    <widget class="QWidget" name="slot_nature"/>
+                   </item>
+                   <item colspan="2" row="8" column="0">
+                    <widget class="QWidget" name="slot_religion"/>
+                   </item>
+                   <item row="9" column="0" colspan="2">
+                    <spacer name="intCardStretch">
+                     <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>0</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QFrame" name="wisCard">
+                  <property name="abilityCard" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="wisCardLayout" columnstretch="1,1" rowstretch="0,0,0,0,0,0,0,0,0,1">
+                   <property name="bottomMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>3</number>
+                   </property>
+                   <item colspan="2" row="0" column="0">
+                    <widget class="QWidget" name="slot_wisLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="0">
+                    <widget class="QWidget" name="slot_wisBonusLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="1">
+                    <widget class="QWidget" name="slot_wisValueEdit"/>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="wisModifierCaption">
+                     <property name="text">
+                      <string>Modifier</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QLabel" name="wisScoreCaption">
+                     <property name="text">
+                      <string>Score</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item colspan="2" row="3" column="0">
+                    <widget class="QWidget" name="slot_wisSaveCheckBox"/>
+                   </item>
+                   <item colspan="2" row="4" column="0">
+                    <widget class="QWidget" name="slot_perception"/>
+                   </item>
+                   <item colspan="2" row="5" column="0">
+                    <widget class="QWidget" name="slot_survival"/>
+                   </item>
+                   <item colspan="2" row="6" column="0">
+                    <widget class="QWidget" name="slot_medicine"/>
+                   </item>
+                   <item colspan="2" row="7" column="0">
+                    <widget class="QWidget" name="slot_insight"/>
+                   </item>
+                   <item colspan="2" row="8" column="0">
+                    <widget class="QWidget" name="slot_handling"/>
+                   </item>
+                   <item row="9" column="0" colspan="2">
+                    <spacer name="wisCardStretch">
+                     <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>0</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QFrame" name="chaCard">
+                  <property name="abilityCard" stdset="0">
+                   <bool>true</bool>
+                  </property>
+                  <layout class="QGridLayout" name="chaCardLayout" columnstretch="1,1" rowstretch="0,0,0,0,0,0,0,0,1">
+                   <property name="bottomMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>7</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>3</number>
+                   </property>
+                   <item colspan="2" row="0" column="0">
+                    <widget class="QWidget" name="slot_chaLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="0">
+                    <widget class="QWidget" name="slot_chaBonusLabel"/>
+                   </item>
+                   <item alignment="Qt::AlignCenter" row="1" column="1">
+                    <widget class="QWidget" name="slot_chaValueEdit"/>
+                   </item>
+                   <item row="2" column="0">
+                    <widget class="QLabel" name="chaModifierCaption">
+                     <property name="text">
+                      <string>Modifier</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item row="2" column="1">
+                    <widget class="QLabel" name="chaScoreCaption">
+                     <property name="text">
+                      <string>Score</string>
+                     </property>
+                     <property name="alignment">
+                      <set>Qt::AlignCenter</set>
+                     </property>
+                    </widget>
+                   </item>
+                   <item colspan="2" row="3" column="0">
+                    <widget class="QWidget" name="slot_chaSaveCheckBox"/>
+                   </item>
+                   <item colspan="2" row="4" column="0">
+                    <widget class="QWidget" name="slot_performance"/>
+                   </item>
+                   <item colspan="2" row="5" column="0">
+                    <widget class="QWidget" name="slot_intimidation"/>
+                   </item>
+                   <item colspan="2" row="6" column="0">
+                    <widget class="QWidget" name="slot_deception"/>
+                   </item>
+                   <item colspan="2" row="7" column="0">
+                    <widget class="QWidget" name="slot_persuasion"/>
+                   </item>
+                   <item row="8" column="0" colspan="2">
+                    <spacer name="chaCardStretch">
+                     <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="sizeType">
+                      <enum>QSizePolicy::Expanding</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>0</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QGroupBox" name="proficienciesBox">
+                <property name="title">
+                 <string>Other proficiencies</string>
+                </property>
+                <layout class="QVBoxLayout" name="proficienciesBoxLayout">
+                 <item>
+                  <widget class="QWidget" name="slot_proficienciesEdit"/>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <layout class="QVBoxLayout" name="combatLayout" stretch="0,0,0,0,1">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="vitalsLayout" stretch="1,1">
+               <item>
+                <widget class="QGroupBox" name="initiativeBox">
+                 <property name="title">
+                  <string>Initiative</string>
+                 </property>
+                 <layout class="QHBoxLayout" name="initiativeLayout" stretch="1,0,1">
+                  <item>
+                   <spacer name="initiativeLayoutLeadingSpace">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item alignment="Qt::AlignCenter">
+                   <widget class="QWidget" name="slot_initiativeLabel"/>
+                  </item>
+                  <item>
+                   <spacer name="initiativeLayoutTrailingSpace">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QGroupBox" name="speedBoxFrame">
+                 <property name="title">
+                  <string>Speed</string>
+                 </property>
+                 <layout class="QHBoxLayout" name="speedLayout" stretch="1,0,0,1">
+                  <item>
+                   <spacer name="speedLayoutLeadingSpace">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QWidget" name="slot_speedBox"/>
+                  </item>
+                  <item>
+                   <widget class="QWidget" name="slot_label_3"/>
+                  </item>
+                  <item>
+                   <spacer name="speedLayoutTrailingSpace">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="attackBox">
+               <property name="title">
+                <string>Attacks</string>
+               </property>
+               <layout class="QVBoxLayout" name="attackBoxLayout">
+                <property name="spacing">
+                 <number>7</number>
+                </property>
+                <property name="topMargin">
+                 <number>9</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>9</number>
+                </property>
+                <property name="leftMargin">
+                 <number>9</number>
+                </property>
+                <property name="rightMargin">
+                 <number>9</number>
+                </property>
+                <item>
+                 <widget class="QWidget" name="slot_attacsView"/>
+                </item>
+                <item alignment="Qt::AlignRight">
+                 <widget class="QWidget" name="slot_addAttackButton"/>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="resourceBox">
+               <property name="title">
+                <string>Resources</string>
+               </property>
+               <layout class="QVBoxLayout" name="resourceBoxLayout">
+                <property name="spacing">
+                 <number>7</number>
+                </property>
+                <property name="topMargin">
+                 <number>9</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>9</number>
+                </property>
+                <property name="leftMargin">
+                 <number>9</number>
+                </property>
+                <property name="rightMargin">
+                 <number>9</number>
+                </property>
+                <item>
+                 <widget class="QWidget" name="slot_resourcesView"/>
+                </item>
+                <item alignment="Qt::AlignRight">
+                 <widget class="QWidget" name="slot_addResourceButton"/>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="restLayout">
+               <item>
+                <widget class="QWidget" name="slot_shortRestButton"/>
+               </item>
+               <item>
+                <widget class="QWidget" name="slot_longRestButton"/>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="featuresBox">
+               <property name="title">
+                <string>Features</string>
+               </property>
+               <layout class="QVBoxLayout" name="featuresBoxLayout">
+                <property name="spacing">
+                 <number>7</number>
+                </property>
+                <property name="topMargin">
+                 <number>9</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>9</number>
+                </property>
+                <property name="leftMargin">
+                 <number>9</number>
+                </property>
+                <property name="rightMargin">
+                 <number>9</number>
+                </property>
+                <item>
+                 <widget class="QWidget" name="slot_featuresEdit"/>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="characterPage">
+      <attribute name="title">
+       <string>Character</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="characterPageLayout">
+       <property name="topMargin">
+        <number>4</number>
+       </property>
+       <property name="bottomMargin">
+        <number>4</number>
+       </property>
+       <property name="leftMargin">
+        <number>4</number>
+       </property>
+       <property name="rightMargin">
+        <number>4</number>
+       </property>
+       <item>
+        <widget class="QScrollArea" name="characterScroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="characterContents">
+          <layout class="QGridLayout" name="characterGrid" columnstretch="1,1">
+           <property name="spacing">
+            <number>9</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>8</number>
+           </property>
+           <property name="leftMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QGroupBox" name="portraitBox">
+             <property name="title">
+              <string>Portrait</string>
+             </property>
+             <layout class="QVBoxLayout" name="portraitBoxLayout">
+              <item alignment="Qt::AlignHCenter">
+               <widget class="QWidget" name="slot_token"/>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QWidget" name="slot_equipmentWidget"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QGroupBox" name="backgroundEditBox">
+             <property name="title">
+              <string>Background</string>
+             </property>
+             <layout class="QVBoxLayout" name="backgroundEditBoxLayout">
+              <item>
+               <widget class="QWidget" name="slot_backgroundEdit"/>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QGroupBox" name="treasuresEditBox">
+             <property name="title">
+              <string>Treasures</string>
+             </property>
+             <layout class="QVBoxLayout" name="treasuresEditBoxLayout">
+              <item>
+               <widget class="QWidget" name="slot_treasuresEdit"/>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QGroupBox" name="alliesEditBox">
+             <property name="title">
+              <string>Allies</string>
+             </property>
+             <layout class="QVBoxLayout" name="alliesEditBoxLayout">
+              <item>
+               <widget class="QWidget" name="slot_alliesEdit"/>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QGroupBox" name="traitsEditBox">
+             <property name="title">
+              <string>Traits</string>
+             </property>
+             <layout class="QVBoxLayout" name="traitsEditBoxLayout">
+              <item>
+               <widget class="QWidget" name="slot_traitsEdit"/>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QGroupBox" name="questsEditBox">
+             <property name="title">
+              <string>Quests</string>
+             </property>
+             <layout class="QVBoxLayout" name="questsEditBoxLayout">
+              <item>
+               <widget class="QWidget" name="slot_questsEdit"/>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QGroupBox" name="personalityEditBox">
+             <property name="title">
+              <string>Personality</string>
+             </property>
+             <layout class="QVBoxLayout" name="personalityEditBoxLayout">
+              <item>
+               <widget class="QWidget" name="slot_personalityEdit"/>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="4" column="0" colspan="2">
+            <layout class="QHBoxLayout" name="characterTraitsLayout" stretch="1,1,1">
+             <property name="spacing">
+              <number>9</number>
+             </property>
+             <item>
+              <widget class="QGroupBox" name="idealsEditBox">
+               <property name="title">
+                <string>Ideals</string>
+               </property>
+               <layout class="QVBoxLayout" name="idealsEditBoxLayout">
+                <item>
+                 <widget class="QWidget" name="slot_idealsEdit"/>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="bondsEditBox">
+               <property name="title">
+                <string>Bonds</string>
+               </property>
+               <layout class="QVBoxLayout" name="bondsEditBoxLayout">
+                <item>
+                 <widget class="QWidget" name="slot_bondsEdit"/>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="flawsEditBox">
+               <property name="title">
+                <string>Flaws</string>
+               </property>
+               <layout class="QVBoxLayout" name="flawsEditBoxLayout">
+                <item>
+                 <widget class="QWidget" name="slot_flawsEdit"/>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="notesPage">
+      <attribute name="title">
+       <string>Notes</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="notesLayout">
+       <property name="topMargin">
+        <number>4</number>
+       </property>
+       <property name="bottomMargin">
+        <number>4</number>
+       </property>
+       <property name="leftMargin">
+        <number>4</number>
+       </property>
+       <property name="rightMargin">
+        <number>4</number>
+       </property>
+       <item>
+        <widget class="QScrollArea" name="notesScroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="notesContents">
+          <layout class="QVBoxLayout" name="notesContentsLayout">
+           <property name="spacing">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QFrame" name="notesFrame">
+             <layout class="QVBoxLayout" name="notesFrameLayout">
+              <property name="topMargin">
+               <number>8</number>
+              </property>
+              <property name="bottomMargin">
+               <number>8</number>
+              </property>
+              <property name="leftMargin">
+               <number>8</number>
+              </property>
+              <property name="rightMargin">
+               <number>8</number>
+              </property>
+              <item>
+               <widget class="QWidget" name="slot_notesEdit"/>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -382,6 +382,22 @@
 <context>
     <name>DndCharsheetWidget</name>
     <message>
+        <source>Character name</source>
+        <translation>Имя персонажа</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Класс</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Уровень</translation>
+    </message>
+    <message>
+        <source>Saving throw</source>
+        <translation>Спасбросок</translation>
+    </message>
+    <message>
         <location filename="../charsheet-widget/dndcharsheetwidget.ui" line="29"/>
         <source>DndCharsheetWidget</source>
         <translation></translation>
@@ -2722,6 +2738,140 @@ Do you want to import settings?</source>
     <message>
         <source>qPlayerInitiativeView</source>
         <translation type="vanished">shared initiative view</translation>
+    </message>
+</context>
+<context>
+    <name>DndCharsheetWindow</name>
+    <message>
+        <source>Character sheet</source>
+        <translation>Лист персонажа</translation>
+    </message>
+    <message>
+        <source>Sheet layout</source>
+        <translation>Вид листа</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Обычный</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Классический</translation>
+    </message>
+</context>
+<context>
+    <name>DndClassicCharsheet</name>
+    <message>
+        <source>Character name</source>
+        <translation>Имя персонажа</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Класс</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Уровень</translation>
+    </message>
+    <message>
+        <source>Armor class</source>
+        <translation>Класс защиты</translation>
+    </message>
+    <message>
+        <source>Hit points / maximum</source>
+        <translation>Хиты / максимум</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Игра</translation>
+    </message>
+    <message>
+        <source>Abilities and skills</source>
+        <translation>Характеристики и навыки</translation>
+    </message>
+    <message>
+        <source>Proficiency bonus</source>
+        <translation>Бонус мастерства</translation>
+    </message>
+    <message>
+        <source>Modifier</source>
+        <translation>Модификатор</translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <translation>Значение</translation>
+    </message>
+    <message>
+        <source>Other proficiencies</source>
+        <translation>Прочие владения</translation>
+    </message>
+    <message>
+        <source>Initiative</source>
+        <translation>Инициатива</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Скорость</translation>
+    </message>
+    <message>
+        <source>Attacks</source>
+        <translation>Атаки</translation>
+    </message>
+    <message>
+        <source>Resources</source>
+        <translation>Ресурсы</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>Умения и способности</translation>
+    </message>
+    <message>
+        <source>Character</source>
+        <translation>Персонаж</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Портрет</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>Предыстория</translation>
+    </message>
+    <message>
+        <source>Allies</source>
+        <translation>Союзники</translation>
+    </message>
+    <message>
+        <source>Quests</source>
+        <translation>Задания</translation>
+    </message>
+    <message>
+        <source>Treasures</source>
+        <translation>Сокровища</translation>
+    </message>
+    <message>
+        <source>Traits</source>
+        <translation>Черты</translation>
+    </message>
+    <message>
+        <source>Personality</source>
+        <translation>Личность</translation>
+    </message>
+    <message>
+        <source>Ideals</source>
+        <translation>Идеалы</translation>
+    </message>
+    <message>
+        <source>Bonds</source>
+        <translation>Узы</translation>
+    </message>
+    <message>
+        <source>Flaws</source>
+        <translation>Изъяны</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Заметки</translation>
     </message>
 </context>
 </TS>

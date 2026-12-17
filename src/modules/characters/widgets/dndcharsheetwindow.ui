@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DndCharsheetWindow</class>
+ <widget class="QWidget" name="DndCharsheetWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1069</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Character sheet</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QFrame[sheetPanel="true"], QGroupBox {
+    background: palette(window);
+    border: 1px solid palette(mid);
+    border-radius: 10px;
+}
+QGroupBox {
+    margin-top: 13px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 10px;
+    padding: 0 4px;
+    color: palette(window-text);
+    font-weight: bold;
+}
+QLineEdit#nameEdit, QLineEdit#classEdit, QTextEdit, QTableView {
+    background: palette(base);
+    color: palette(text);
+    border: 1px solid palette(mid);
+    border-radius: 6px;
+    selection-background-color: palette(highlight);
+    selection-color: palette(highlighted-text);
+}
+QLineEdit#nameEdit:focus, QLineEdit#classEdit:focus, QTextEdit:focus, QTableView:focus {
+    border-color: palette(highlight);
+}
+QPushButton {
+    background: palette(button);
+    color: palette(button-text);
+    border: 1px solid palette(mid);
+    border-radius: 6px;
+    padding: 4px 6px;
+}
+QPushButton:hover, QPushButton:focus {
+    border-color: palette(highlight);
+}
+QPushButton:pressed {
+    background: palette(highlight);
+    color: palette(highlighted-text);
+}
+QHeaderView::section {
+    background: palette(button);
+    color: palette(button-text);
+    border: none;
+    border-bottom: 1px solid palette(mid);
+    padding: 4px 3px;
+}
+QWidget#standardSheet QFrame[sheetPanel="true"] QLabel#strBonusLabel,
+QWidget#standardSheet QFrame[sheetPanel="true"] QLabel#dexBonusLabel,
+QWidget#standardSheet QFrame[sheetPanel="true"] QLabel#conBonusLabel,
+QWidget#standardSheet QFrame[sheetPanel="true"] QLabel#intBonusLabel,
+QWidget#standardSheet QFrame[sheetPanel="true"] QLabel#wisBonusLabel,
+QWidget#standardSheet QFrame[sheetPanel="true"] QLabel#chaBonusLabel {
+    background: palette(button);
+    border-radius: 5px;
+    font-weight: bold;
+    padding: 2px 5px;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="windowLayout">
+   <item>
+    <layout class="QHBoxLayout" name="layoutSelectorRow">
+     <item>
+      <spacer name="layoutSelectorSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="layoutSelectorLabel">
+       <property name="text">
+        <string>Sheet layout</string>
+       </property>
+       <property name="buddy">
+        <cstring>layoutSelector</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="layoutSelector">
+       <property name="sizeAdjustPolicy">
+        <enum>QComboBox::AdjustToContents</enum>
+       </property>
+       <item>
+        <property name="text">
+         <string>Standard</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Classic</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QStackedWidget" name="sheetStack">
+     <widget class="QWidget" name="standardSheet"/>
+     <widget class="QWidget" name="classicSheet"/>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

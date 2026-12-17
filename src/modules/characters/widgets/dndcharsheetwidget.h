@@ -9,11 +9,16 @@
 #include <QShortcut>
 #include <QSpinBox>
 #include <QTextEdit>
+#include <QVector>
 
 Q_DECLARE_LOGGING_CATEGORY(charsheetCategory)
 
 QT_BEGIN_NAMESPACE
-namespace Ui { class DndCharsheetWidget; }
+namespace Ui {
+    class DndCharsheetWidget;
+    class DndCharsheetWindow;
+    class DndClassicCharsheet;
+}
 QT_END_NAMESPACE
 
 /**
@@ -47,12 +52,26 @@ public slots:
 protected:
     bool downloadToken(const QString &link) override;
 private:
+    /** @brief Keeps a shared field and its positions on the two sheets. */
+    struct SharedField {
+        QWidget *editor;
+        QWidget *standardPosition;
+        QWidget *classicPosition;
+    };
+
     Ui::DndCharsheetWidget *ui;
+    Ui::DndCharsheetWindow *windowUi;
+    Ui::DndClassicCharsheet *classicUi;
+    QVector<SharedField> sharedFields;
+    bool m_hasCustomPortrait = false;
 
     QJsonDocument m_originalDocument;
     QJsonObject m_dataObject;
 
     void populateWidget(const DndCharacterData& data);
+    void setupSheetLayouts();
+    void updateSheetPalette(const QPalette &palette);
+    void setClassicLayout(bool classic);
     void connectSignals();
     void setupShortcuts();
     void updateCheckBox(QCheckBox* checkBox, QSpinBox* baseSpinBox);

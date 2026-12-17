@@ -60,6 +60,7 @@ struct Settings{
         QString theme = "appearance/theme";                        ///< string
         QString style = "appearance/style";                        ///< string
         QString stretch = "appearance/mainStretch";                ///< byteArray
+        QString classicCharacterSheet = "appearance/classicCharacterSheet"; ///< bool Классический вид листа персонажа
     };
     Appearance appearance;
 

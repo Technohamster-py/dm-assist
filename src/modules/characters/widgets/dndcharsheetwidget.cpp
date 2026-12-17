@@ -1,20 +1,28 @@
 #include "dndcharsheetwidget.h"
 #include "ui_dndcharsheetwidget.h"
+#include "ui_dndcharsheetwindow.h"
+#include "ui_dndclassiccharsheet.h"
 
 #include <QDir>
 #include <QFileInfo>
 #include <QMessageBox>
+#include <QSettings>
 #include <QStandardItemModel>
 
+#include "src/core/settings.h"
 #include "src/modules/characters/dialogs/dndcharsheetdialogs.h"
 #include "src/utils/parsers/character/characterparser.h"
+#include <palettemanager.h>
 #include <themediconmanager.h>
 
 Q_LOGGING_CATEGORY(charsheetCategory, "ui.charsheet.character")
 
 DndCharsheetWidget::DndCharsheetWidget(QWidget* parent) :
-        AbstractCharsheetWidget(parent), ui(new Ui::DndCharsheetWidget) {
-    ui->setupUi(this);
+        AbstractCharsheetWidget(parent), ui(new Ui::DndCharsheetWidget),
+        windowUi(new Ui::DndCharsheetWindow), classicUi(new Ui::DndClassicCharsheet) {
+    windowUi->setupUi(this);
+    ui->setupUi(windowUi->standardSheet);
+    classicUi->setupUi(windowUi->classicSheet);
 
     attackModel = new DndAttackModel(this);
     ui->attacsView->setModel(attackModel);
@@ -74,9 +82,15 @@ DndCharsheetWidget::DndCharsheetWidget(QWidget* parent) :
 
     ui->resourcesView->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
     ui->resourcesView->horizontalHeader()->setSectionResizeMode(DndResourceModel::fields::title, QHeaderView::Stretch);
+    ui->resourcesView->horizontalHeader()->setMinimumSectionSize(24);
+    ui->resourcesView->horizontalHeader()->setSectionResizeMode(DndResourceModel::fields::del, QHeaderView::Fixed);
+    ui->resourcesView->horizontalHeader()->resizeSection(DndResourceModel::fields::del, 26);
 
     ui->attacsView->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
     ui->attacsView->horizontalHeader()->setSectionResizeMode(DndAttackModel::fields::title, QHeaderView::Stretch);
+    ui->attacsView->horizontalHeader()->setMinimumSectionSize(24);
+    ui->attacsView->horizontalHeader()->setSectionResizeMode(DndAttackModel::fields::del, QHeaderView::Fixed);
+    ui->attacsView->horizontalHeader()->resizeSection(DndAttackModel::fields::del, 26);
 
     ThemedIconManager::instance().addIconTarget<QPushButton>(":/add.svg", ui->addResourceButton, &QAbstractButton::setIcon);
     ThemedIconManager::instance().addIconTarget<QPushButton>(":/add.svg", ui->addAttackButton, &QAbstractButton::setIcon);
@@ -85,6 +99,12 @@ DndCharsheetWidget::DndCharsheetWidget(QWidget* parent) :
 
     ThemedIconManager::instance().addPixmapTarget(":/shield.svg", ui->shieldIcon, [label = ui->shieldIcon](const QPixmap& px){label->setPixmap(px);});
     ThemedIconManager::instance().addPixmapTarget(":/charSheet/run.svg", ui->runIcon, [label = ui->runIcon](const QPixmap& px){label->setPixmap(px);});
+    ThemedIconManager::instance().addPixmapTarget(":/human.svg", ui->token, [this](const QPixmap &pixmap) {
+        if (!m_hasCustomPortrait)
+            ui->token->setPixmap(pixmap);
+    }, true, QSize(100, 100));
+
+    setupSheetLayouts();
 }
 
 DndCharsheetWidget::DndCharsheetWidget(const QString& filePath, QWidget *parent): DndCharsheetWidget(parent){
@@ -95,7 +115,102 @@ DndCharsheetWidget::~DndCharsheetWidget() {
     delete m_manager;
     delete attackModel;
     delete resourceModel;
+    delete classicUi;
+    delete windowUi;
     delete ui;
+}
+
+/**
+ * @brief Pairs classic form placeholders with the existing editors and restores the chosen layout.
+ *
+ * Classic placeholders use @c slot_ followed by the standard widget's object name. Each
+ * shared widget keeps its signal connections and state as it moves between these positions.
+ */
+void DndCharsheetWidget::setupSheetLayouts() {
+    const QString prefix = QStringLiteral("slot_");
+    for (auto *position : windowUi->classicSheet->findChildren<QWidget *>()) {
+        if (!position->objectName().startsWith(prefix))
+            continue;
+
+        const QString editorName = position->objectName().mid(prefix.size());
+        auto *editor = windowUi->standardSheet->findChild<QWidget *>(editorName);
+        if (!editor) {
+            qCWarning(charsheetCategory) << "Missing sheet widget for" << position->objectName();
+            continue;
+        }
+
+        auto *standardPosition = new QWidget(editor->parentWidget());
+        standardPosition->hide();
+        sharedFields.append({editor, standardPosition, position});
+    }
+
+    const Settings paths;
+    const auto setting = paths.appearance.classicCharacterSheet;
+    QSettings settings(ORGANIZATION_NAME, APPLICATION_NAME);
+    const bool classic = settings.value(setting, false).toBool();
+    windowUi->layoutSelector->setCurrentIndex(classic ? 1 : 0);
+    setClassicLayout(classic);
+    connect(windowUi->layoutSelector, &QComboBox::currentIndexChanged, this, [this, setting](int index) {
+        const bool classic = index == 1;
+        setClassicLayout(classic);
+        QSettings settings(ORGANIZATION_NAME, APPLICATION_NAME);
+        settings.setValue(setting, classic);
+    });
+
+    updateSheetPalette(QApplication::palette());
+    connect(&PaletteManager::instance(), &PaletteManager::paletteChanged,
+            this, &DndCharsheetWidget::updateSheetPalette, Qt::QueuedConnection);
+}
+
+/**
+ * @brief Matches the paper and ink colors to the light or dark application palette.
+ * @param palette The application palette used by the standard sheet.
+ */
+void DndCharsheetWidget::updateSheetPalette(const QPalette &palette) {
+    const bool dark = palette.color(QPalette::Window).lightness() < palette.color(QPalette::WindowText).lightness();
+    QPalette paper = palette;
+    paper.setColor(QPalette::Window, QColor(dark ? "#29231d" : "#f5ebd7"));
+    paper.setColor(QPalette::Base, QColor(dark ? "#342c24" : "#fff9ec"));
+    paper.setColor(QPalette::Button, QColor(dark ? "#42362a" : "#ede0c7"));
+    paper.setColor(QPalette::Mid, QColor(dark ? "#9e8467" : "#967858"));
+    paper.setColor(QPalette::Highlight, QColor(dark ? "#ac8156" : "#946239"));
+    const QColor ink(dark ? "#f2e5d2" : "#392a20");
+    paper.setColor(QPalette::WindowText, ink);
+    paper.setColor(QPalette::Text, ink);
+    paper.setColor(QPalette::ButtonText, ink);
+    paper.setColor(QPalette::HighlightedText, QColor(dark ? "#241a13" : "#fff9ec"));
+
+    windowUi->classicSheet->setPalette(paper);
+    // Refresh palette references cached by the stylesheets after a theme change.
+    setStyleSheet(styleSheet());
+    const auto paperStyle = windowUi->classicSheet->property("paperStyleSheet").toString();
+    windowUi->classicSheet->setStyleSheet(paperStyle.arg(
+            paper.color(QPalette::Window).name(), paper.color(QPalette::Base).name(),
+            paper.color(QPalette::Button).name(), paper.color(QPalette::Mid).name(),
+            ink.name(), paper.color(QPalette::Highlight).name(), paper.color(QPalette::HighlightedText).name()));
+}
+
+/**
+ * @brief Moves the live editors into the selected form, retaining values and table models.
+ * @param classic Whether to display the classic layout.
+ */
+void DndCharsheetWidget::setClassicLayout(bool classic) {
+    auto *page = classic ? windowUi->classicSheet : windowUi->standardSheet;
+    if (windowUi->sheetStack->currentWidget() == page)
+        return;
+
+    for (const auto &field : sharedFields) {
+        auto *from = classic ? field.standardPosition : field.classicPosition;
+        auto *to = classic ? field.classicPosition : field.standardPosition;
+        delete field.editor->parentWidget()->layout()->replaceWidget(field.editor, from);
+        from->hide();
+        delete to->parentWidget()->layout()->replaceWidget(to, field.editor);
+        to->hide();
+        field.editor->show();
+    }
+
+    ui->token->setMaximumSize(classic ? QSize(100, 100) : QSize(64, 64));
+    windowUi->sheetStack->setCurrentWidget(page);
 }
 
 /**
@@ -703,22 +818,16 @@ QString DndCharsheetWidget::bonusFromString(const QString& string) {
 }
 
 /**
- * @brief Updates the application's translator for the specified language.
+ * @brief Applies the active translation to both sheet layouts.
  *
- * This method reloads the translation files based on the provided language code.
- * It ensures that the application reflects the correct translations for UI elements
- * and user-facing text.
- *
- * @param languageCode A QString representing the desired language code (e.g., "en", "fr").
- *
- * The method performs the following:
- * - Removes any previously loaded translator instances.
- * - Loads the appropriate translation file corresponding to the specified language.
- * - Applies the loaded translator to the application to update the language dynamically.
- * - Displays a warning message if the translation file cannot be loaded.
+ * Restores the current bonuses after the form replaces the dynamic labels with base strings.
  */
 void DndCharsheetWidget::updateTranslator() {
-    ui->retranslateUi(this);
+    ui->retranslateUi(windowUi->standardSheet);
+    classicUi->retranslateUi(windowUi->classicSheet);
+    windowUi->retranslateUi(this);
+    ui->proficiencyLabel->setText(QString::number(proficiencyByLevel(ui->levelBox->value())));
+    updateCheckBoxes();
 }
 
 bool DndCharsheetWidget::downloadToken(const QString &link) {
@@ -782,5 +891,6 @@ bool DndCharsheetWidget::downloadToken(const QString &link) {
 }
 
 void DndCharsheetWidget::setTokenPixmap(const QString &filePath) {
+    m_hasCustomPortrait = true;
     ui->token->setPixmap(QPixmap(filePath));
 }

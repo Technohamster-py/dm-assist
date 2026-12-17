@@ -382,6 +382,22 @@
 <context>
     <name>DndCharsheetWidget</name>
     <message>
+        <source>Character name</source>
+        <translation>Character name</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Class</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Level</translation>
+    </message>
+    <message>
+        <source>Saving throw</source>
+        <translation>Saving throw</translation>
+    </message>
+    <message>
         <location filename="../charsheet-widget/dndcharsheetwidget.ui" line="29"/>
         <source>DndCharsheetWidget</source>
         <translation></translation>
@@ -2722,6 +2738,140 @@ Do you want to import settings?</translation>
     <message>
         <source>qPlayerInitiativeView</source>
         <translation type="vanished">Shared initiative view</translation>
+    </message>
+</context>
+<context>
+    <name>DndCharsheetWindow</name>
+    <message>
+        <source>Character sheet</source>
+        <translation>Character sheet</translation>
+    </message>
+    <message>
+        <source>Sheet layout</source>
+        <translation>Sheet layout</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Classic</translation>
+    </message>
+</context>
+<context>
+    <name>DndClassicCharsheet</name>
+    <message>
+        <source>Character name</source>
+        <translation>Character name</translation>
+    </message>
+    <message>
+        <source>Class</source>
+        <translation>Class</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Level</translation>
+    </message>
+    <message>
+        <source>Armor class</source>
+        <translation>Armor class</translation>
+    </message>
+    <message>
+        <source>Hit points / maximum</source>
+        <translation>Hit points / maximum</translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation>Play</translation>
+    </message>
+    <message>
+        <source>Abilities and skills</source>
+        <translation>Abilities and skills</translation>
+    </message>
+    <message>
+        <source>Proficiency bonus</source>
+        <translation>Proficiency bonus</translation>
+    </message>
+    <message>
+        <source>Modifier</source>
+        <translation>Modifier</translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <translation>Score</translation>
+    </message>
+    <message>
+        <source>Other proficiencies</source>
+        <translation>Other proficiencies</translation>
+    </message>
+    <message>
+        <source>Initiative</source>
+        <translation>Initiative</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Speed</translation>
+    </message>
+    <message>
+        <source>Attacks</source>
+        <translation>Attacks</translation>
+    </message>
+    <message>
+        <source>Resources</source>
+        <translation>Resources</translation>
+    </message>
+    <message>
+        <source>Features</source>
+        <translation>Features</translation>
+    </message>
+    <message>
+        <source>Character</source>
+        <translation>Character</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Portrait</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>Background</translation>
+    </message>
+    <message>
+        <source>Allies</source>
+        <translation>Allies</translation>
+    </message>
+    <message>
+        <source>Quests</source>
+        <translation>Quests</translation>
+    </message>
+    <message>
+        <source>Treasures</source>
+        <translation>Treasures</translation>
+    </message>
+    <message>
+        <source>Traits</source>
+        <translation>Traits</translation>
+    </message>
+    <message>
+        <source>Personality</source>
+        <translation>Personality</translation>
+    </message>
+    <message>
+        <source>Ideals</source>
+        <translation>Ideals</translation>
+    </message>
+    <message>
+        <source>Bonds</source>
+        <translation>Bonds</translation>
+    </message>
+    <message>
+        <source>Flaws</source>
+        <translation>Flaws</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Notes</translation>
     </message>
 </context>
 </TS>
